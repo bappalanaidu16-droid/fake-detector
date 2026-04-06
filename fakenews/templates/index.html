@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake Content Detector</title>
+    <!-- Modern Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="blob-bg blob-1"></div>
+    <div class="blob-bg blob-2"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo">
+                <span class="icon">🔍</span>
+                <h1>Truth<span class="highlight">Scanner</span></h1>
+            </div>
+            <p class="subtitle">AI-powered misinformation detection framework.</p>
+        </header>
+
+        <main>
+            <div class="input-card glass-panel">
+                <label for="content-input">Analyze Text or URL</label>
+                <div class="input-wrapper">
+                    <textarea 
+                        id="content-input" 
+                        placeholder="Paste a news article link or enter the text content directly here..."
+                        rows="6"
+                    ></textarea>
+                </div>
+                
+                <div class="actions">
+                    <button id="check-btn" class="primary-btn">
+                        <span class="btn-text">Analyze Content</span>
+                        <div class="loader-ring hidden" id="btn-loader"></div>
+                    </button>
+                    <button id="clear-btn" class="secondary-btn">Clear</button>
+                </div>
+            </div>
+
+            <div id="result-container" class="result-card glass-panel hidden">
+                <div class="result-header">
+                    <div id="status-icon" class="status-icon"></div>
+                    <h2 id="result-label">Analyzing...</h2>
+                </div>
+                
+                <div class="score-container">
+                    <div class="score-label">Confidence Score</div>
+                    <div class="progress-bar-bg">
+                        <div id="progress-fill" class="progress-bar-fill"></div>
+                    </div>
+                    <div id="score-text" class="score-value">--%</div>
+                </div>
+
+                <div class="explanation-box">
+                    <h3>Analysis Details</h3>
+                    <p id="explanation-text">Waiting for input...</p>
+                </div>
+                
+                <!-- Extra feature: Keyword highlighting area (optional if used) -->
+                <div id="highlight-section" class="hidden">
+                    <h3>Content Snippet</h3>
+                    <div class="highlighted-content" id="highlighted-text"></div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>Powered by advanced AI language models.</p>
+        </footer>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
